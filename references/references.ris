@@ -1,0 +1,180 @@
+TY  - CHAP
+AU  - Douceur, John R.
+TI  - The Sybil Attack
+T2  - Peer-to-Peer Systems
+T3  - Lecture Notes in Computer Science
+VL  - 2429
+SP  - 251
+EP  - 260
+PB  - Springer
+PY  - 2002
+DO  - 10.1007/3-540-45748-8_24
+UR  - https://doi.org/10.1007/3-540-45748-8_24
+ER  -
+
+TY  - CONF
+AU  - Yu, Haifeng
+AU  - Kaminsky, Michael
+AU  - Gibbons, Phillip B.
+AU  - Flaxman, Abraham
+TI  - SybilGuard: Defending Against Sybil Attacks via Social Networks
+T2  - Proceedings of the 2006 Conference on Applications, Technologies, Architectures, and Protocols for Computer Communications
+SP  - 267
+EP  - 278
+PB  - Association for Computing Machinery
+PY  - 2006
+DO  - 10.1145/1151659.1159945
+UR  - https://doi.org/10.1145/1151659.1159945
+ER  -
+
+TY  - CONF
+AU  - Yu, Haifeng
+AU  - Gibbons, Phillip B.
+AU  - Kaminsky, Michael
+AU  - Xiao, Feng
+TI  - SybilLimit: A Near-Optimal Social Network Defense against Sybil Attacks
+T2  - 2008 IEEE Symposium on Security and Privacy
+SP  - 3
+EP  - 17
+PB  - IEEE
+PY  - 2008
+DO  - 10.1109/SP.2008.13
+UR  - https://doi.org/10.1109/SP.2008.13
+ER  -
+
+TY  - JOUR
+AU  - Hoffman, Kevin
+AU  - Zage, David
+AU  - Nita-Rotaru, Cristina
+TI  - A Survey of Attack and Defense Techniques for Reputation Systems
+JO  - ACM Computing Surveys
+VL  - 42
+IS  - 1
+PY  - 2009
+DO  - 10.1145/1592451.1592452
+UR  - https://doi.org/10.1145/1592451.1592452
+ER  -
+
+TY  - CONF
+AU  - Alvisi, Lorenzo
+AU  - Clement, Allen
+AU  - Epasto, Alessandro
+AU  - Lattanzi, Silvio
+AU  - Panconesi, Alessandro
+TI  - SoK: The Evolution of Sybil Defense via Social Networks
+T2  - 2013 IEEE Symposium on Security and Privacy
+SP  - 382
+EP  - 396
+PB  - IEEE
+PY  - 2013
+DO  - 10.1109/SP.2013.33
+UR  - https://doi.org/10.1109/SP.2013.33
+ER  -
+
+TY  - CONF
+AU  - Kamvar, Sepandar D.
+AU  - Schlosser, Mario T.
+AU  - Garcia-Molina, Hector
+TI  - The EigenTrust Algorithm for Reputation Management in P2P Networks
+T2  - Proceedings of the 12th International Conference on World Wide Web
+SP  - 640
+EP  - 651
+PB  - Association for Computing Machinery
+PY  - 2003
+DO  - 10.1145/775152.775242
+UR  - https://doi.org/10.1145/775152.775242
+ER  -
+
+TY  - JOUR
+AU  - Hasan, Omar
+AU  - Brunie, Lionel
+AU  - Bertino, Elisa
+TI  - Privacy-Preserving Reputation Systems Based on Blockchain and Other Cryptographic Building Blocks: A Survey
+JO  - ACM Computing Surveys
+VL  - 55
+IS  - 2
+PY  - 2022
+DO  - 10.1145/3490236
+UR  - https://doi.org/10.1145/3490236
+ER  -
+
+TY  - JOUR
+AU  - Platt, Moritz
+AU  - McBurney, Peter
+TI  - Sybil in the Haystack: A Comprehensive Review of Blockchain Consensus Mechanisms in Search of Strong Sybil Attack Resistance
+JO  - Algorithms
+VL  - 16
+IS  - 1
+SP  - 34
+PY  - 2023
+DO  - 10.3390/a16010034
+UR  - https://doi.org/10.3390/a16010034
+ER  -
+
+TY  - JOUR
+AU  - Almasoud, A. S.
+AU  - Hussain, F. K.
+AU  - Hussain, O. K.
+TI  - Smart Contracts for Blockchain-Based Reputation Systems: A Systematic Literature Review
+JO  - Journal of Network and Computer Applications
+VL  - 170
+SP  - 102814
+PY  - 2020
+DO  - 10.1016/j.jnca.2020.102814
+UR  - https://doi.org/10.1016/j.jnca.2020.102814
+ER  -
+
+TY  - CONF
+AU  - Zheng, Haizhong
+AU  - Xue, Minhui
+AU  - Lu, Hao
+AU  - Hao, Shuang
+AU  - Zhu, Haojin
+AU  - Liang, Xiaohui
+AU  - Ross, Keith W.
+TI  - Smoke Screener or Straight Shooter: Detecting Elite Sybil Attacks in User-Review Social Networks
+T2  - 25th Annual Network and Distributed System Security Symposium
+PB  - The Internet Society
+PY  - 2018
+DO  - 10.14722/ndss.2018.23009
+UR  - https://doi.org/10.14722/ndss.2018.23009
+ER  -
+
+TY  - JOUR
+AU  - Cárdenas-Haro, José A.
+AU  - Salem, Mohammed
+AU  - Aldaco-Gastélum, A. N.
+AU  - López-Avitia, R.
+AU  - Dawson, Mark
+TI  - Enhancing Security in Social Networks through Machine Learning: Detecting and Mitigating Sybil Attacks with SybilSocNet
+JO  - Algorithms
+VL  - 17
+IS  - 10
+SP  - 442
+PY  - 2024
+DO  - 10.3390/a17100442
+UR  - https://doi.org/10.3390/a17100442
+ER  -
+
+TY  - RPRT
+AU  - Tabassi, Elham
+TI  - Artificial Intelligence Risk Management Framework (AI RMF 1.0)
+T2  - NIST AI 100-1
+PB  - National Institute of Standards and Technology
+CY  - Gaithersburg, MD
+PY  - 2023
+DO  - 10.6028/NIST.AI.100-1
+UR  - https://doi.org/10.6028/NIST.AI.100-1
+ER  -
+
+TY  - BOOK
+AU  - Hastie, Trevor
+AU  - Tibshirani, Robert
+AU  - Friedman, Jerome
+TI  - The Elements of Statistical Learning: Data Mining, Inference, and Prediction
+ET  - 2
+PB  - Springer
+PY  - 2009
+DO  - 10.1007/978-0-387-84858-7
+UR  - https://doi.org/10.1007/978-0-387-84858-7
+ER  -
