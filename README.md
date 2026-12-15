@@ -4,7 +4,7 @@
 **Course:** Trusted AI for Blockchain Systems  
 **Status:** educational synthetic simulation; not a deployed blockchain defense
 
-This repository reproduces the Stage 4 pilot results reported in the accompanying first paper draft. It contains a standard-library Python simulation, exact per-network held-out results, the aggregate table, a RIS reference export, and a source-to-claim note. The present code does **not** implement the additional baselines, robustness scenarios, human review, or blockchain integration requested in the instructor's annotated feedback. See [`docs/REVISION_STATUS.md`](docs/REVISION_STATUS.md) before interpreting the results.
+This repository reproduces the Stage 4 pilot results reported in the accompanying first paper draft. It contains a standard-library Python simulation, exact per-network held-out results, aggregate tables and confidence intervals, two SVG summary plots, basic invariant tests, a RIS reference export, and a source-to-claim note. The present code does **not** implement the additional baselines, robustness scenarios, human review, or blockchain integration requested in the instructor's annotated feedback. See [`docs/REVISION_STATUS.md`](docs/REVISION_STATUS.md) before interpreting the results.
 
 ## Run
 
@@ -14,6 +14,9 @@ From this repository directory:
 
 ```sh
 python3 src/run_experiment.py
+python3 src/summarize.py
+python3 src/plot_results.py
+python3 -m unittest discover -s tests -v
 ```
 
 This takes approximately a minute on a typical laptop and overwrites:
@@ -39,14 +42,17 @@ The script fixes all seed ranges and model settings in its source. It prints the
 The per-network CSV is the raw held-out **metric** output, not a dump of all 10,000 generated events for every simulation. Those events are regenerated deterministically by the script. The reported test sample is six networks per condition, not the 20–30 suggested by the reviewer. It mixes overt and quieter attacker behaviors within a network, so no separate pattern-specific result is claimed. It has no no-attack detector evaluation, age-only baseline, non-ML defense comparison, removal-harm metrics, or unseen-pattern test. The offline blanket-removal calculation is not a tested human-review process. No blockchain ledger, consensus, privacy-preserving computation, or smart contract is implemented.
 
 **Public repository:** https://github.com/4kingsley/sybil-reputation-pilot  
-**Frozen pilot snapshot:** tag `v0.1.2-public` (published with this README update). Use the tag link when citing this exact version. The paper draft is included under `paper/` and is also available as a separate Word file for email submission.
+**Frozen pilot snapshot:** tag `v0.1.3-public` (published with this README update). Use the tag link when citing this exact version. The paper draft is included under `paper/` and is also available as a separate Word file for email submission.
 
 ## Contents
 
 - `src/run_experiment.py` — complete simulation, model fitting, threshold selection, evaluation and CSV export.
 - `src/summarize.py` — computes the per-condition uncertainty summary from per-network rows.
+- `src/plot_results.py` — regenerates two SVG plots with network-level 95% intervals.
+- `tests/test_simulation.py` — checks basic determinism, event counts, feature bounds, and probability output.
 - `data/per_network_results.csv`, `data/summary.csv` — generated outputs (produced by the run command).
 - `data/original_stage4_summary.csv` — previously reported aggregate values, retained for comparison.
+- `figures/` — SVG plots of held-out inflation reduction and false-positive rates.
 - `references/references.ris` — bibliographic import file for Zotero, Mendeley or similar.
 - `docs/source_to_claim_notes.md` — what each selected source is used to support; verify full text and save/read sources in your reference manager before claiming completion of that requirement.
 - `docs/search_log.md` — actual search scope and database-access limitations.
