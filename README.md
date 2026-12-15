@@ -39,7 +39,7 @@ The script fixes all seed ranges and model settings in its source. It prints the
 The per-network CSV is the raw held-out **metric** output, not a dump of all 10,000 generated events for every simulation. Those events are regenerated deterministically by the script. The reported test sample is six networks per condition, not the 20–30 suggested by the reviewer. It mixes overt and quieter attacker behaviors within a network, so no separate pattern-specific result is claimed. It has no no-attack detector evaluation, age-only baseline, non-ML defense comparison, removal-harm metrics, or unseen-pattern test. The offline blanket-removal calculation is not a tested human-review process. No blockchain ledger, consensus, privacy-preserving computation, or smart contract is implemented.
 
 **Public repository:** https://github.com/4kingsley/sybil-reputation-pilot  
-**Frozen pilot snapshot:** tag `v0.1.1-public` (published with this README update). Use the tag link when citing this exact version. The paper draft is included under `paper/` and is also available as a separate Word file for email submission.
+**Frozen pilot snapshot:** tag `v0.1.2-public` (published with this README update). Use the tag link when citing this exact version. The paper draft is included under `paper/` and is also available as a separate Word file for email submission.
 
 ## Contents
 
@@ -51,7 +51,8 @@ The per-network CSV is the raw held-out **metric** output, not a dump of all 10,
 - `docs/source_to_claim_notes.md` — what each selected source is used to support; verify full text and save/read sources in your reference manager before claiming completion of that requirement.
 - `docs/search_log.md` — actual search scope and database-access limitations.
 - `docs/REVISION_STATUS.md` — outstanding reviewer requests and claim boundaries.
-- `docs/PUBLISHING_GUIDE.md` — steps to publish this local folder and provide a stable link.
+- `docs/REVIEW_RESPONSE.md` — a point-by-point status map separating completed revisions from unrun analyses.
+- `docs/PUBLISHING_GUIDE.md` — repository publication and version tags.
 - `src/rule_baseline_reference_only.py` — retained source file for a rule-based idea; it is not run by the reported experiment and its results are not included.
 - `paper/Stage5_Okeke_v1_First_Draft.docx` — the current first paper draft; it still identifies additional reviewer-requested work as outstanding.
 

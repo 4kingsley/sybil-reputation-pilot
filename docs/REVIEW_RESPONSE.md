@@ -1,0 +1,18 @@
+# Response map for the annotated Stages 1–4
+
+This map summarizes what the Stage 5 first draft and repository currently do. It distinguishes revisions already made from analyses that have **not** been run. The latter must not be described as completed.
+
+| Reviewer topic | What the first draft/package now does | Remaining work / status |
+|---|---|---|
+| Scope, title, Sybil versus collusion, decentralization | Uses a narrower title; distinguishes one actor controlling multiple identities from coordinated accounts; states that the reputation score is an arithmetic mean, the detector is off-chain, and no blockchain or human-review workflow is implemented. | The paper is a synthetic off-chain pilot, not an implemented decentralized system. |
+| Research question and criteria | States the attacker shares, 30% inflation-reduction target, 5% honest-user FPR target, and that results are checked network by network. Labels these as course-project criteria, not established standards. | The criteria still need a stronger evidence-based justification. |
+| Literature review and citation corrections | Adds a selected-literature comparison and source-to-claim notes; corrects the Platt–McBurney author attribution and consistent DOI metadata in the RIS file. | Scopus, Web of Science, IEEE Xplore, ACM DL, and eLIBRARY were not searched systematically in this pass. The search log says so. The student must read/save sources in Zotero or another manager. |
+| Method and reproducibility | Documents the five feature definitions, generator, fixed group size, model settings, split, threshold rule, score formula, run command, and deterministic data regeneration. Publishes source, summary data, per-network metrics, and the Word draft. | Unit tests, a plot script, additional attack group sizes, and independently designed robustness scenarios are not included. |
+| Results and uncertainty | Gives the confusion counts by held-out network, reports mean/SD/95% intervals, clarifies mean-of-per-network-ratios, and reports how many networks meet both numerical criteria. | Only six held-out networks per share were run. No separate overt/quieter metrics, validation precision–recall plot, age-only baseline, non-ML defense, feature ablations, or no-attack FPR are reported. |
+| False-positive harm and trusted-AI safeguards | Notes low-prevalence precision and that the offline calculation removes flagged honest raters too; proposes review and appeal as future safeguards without claiming they were tested. | Honest rating/rank changes, lost-rating counts, insufficient-evidence cases, representative false positives, oracle removal, and a less harmful down-weighting/review comparison were not measured. |
+| Robustness and blockchain claims | Limits claims to the current synthetic generator and states that no ledger, consensus, privacy-preserving computation, or smart contract is present. | No unseen-pattern or similar-age/activity robustness test or architecture prototype has been run. |
+| Required materials | Includes public repository, immutable tag, paper draft, raw per-network metric rows, run instructions, and RIS bibliography export. | The RIS file is an importable bibliography, not proof that the student has read every paper or imported it into Zotero/Mendeley. Confirm author contact/address and UDC details if the template requires them. |
+
+## Submission wording
+
+Call this a **first draft with a reproducible pilot result**. Do not say that all reviewer comments or all requested experiments have been completed. The instructor can decide whether the transparent first draft is acceptable for the deadline while the listed follow-up analyses are completed.

@@ -19,7 +19,7 @@ The files in this folder package and accurately describe the existing pilot. The
 4. Report honest ratings removed, honest reputation/rank changes, insufficient-evidence cases, representative false positives, and a less harmful alternative to blanket removal.
 5. Add the validation operating-point/precision-recall plot, standardized coefficients and example-level explanations. The current model code has no early-stopping convergence check.
 6. Complete a documented search in the databases requested by the instructor (Scopus, Web of Science, IEEE Xplore, ACM Digital Library, and eLIBRARY), and read/record the primary papers in Zotero or another reference manager.
-7. **Repository published.** Public URL: https://github.com/4kingsley/sybil-reputation-pilot. The current package is being frozen as `v0.1.1-public`; provide that tag URL to the instructor.
+7. **Repository published.** Public URL: https://github.com/4kingsley/sybil-reputation-pilot. The current package is being frozen as `v0.1.2-public`; provide that tag URL to the instructor.
 8. Confirm the required UDC code and complete author contact/address details with the instructor or university template. They were not supplied in the materials available here.
 
 Until these are done, describe this as a first draft and pilot result, not a validated trusted-AI defense or a blockchain implementation.
