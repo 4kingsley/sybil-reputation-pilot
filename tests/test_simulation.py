@@ -20,10 +20,11 @@ class SimulationTests(unittest.TestCase):
         a = experiment.attacked_events(9, 0.10, clean)
         b = experiment.attacked_events(9, 0.10, clean)
         self.assertEqual(a, b)
-        events, attackers, targets = a
+        events, attackers, targets, quiet = a
         self.assertEqual(len(events), experiment.TOTAL_EVENTS)
         self.assertEqual(len(attackers), 100)
         self.assertTrue(targets)
+        self.assertTrue(quiet <= attackers)
         self.assertTrue(all(rater != target for rater, target, _, _ in events))
 
     def test_features_are_bounded_finite_and_label_free(self):

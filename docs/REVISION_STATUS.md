@@ -1,27 +1,29 @@
-# Status against the instructor's comments
+# Revision status for the instructor's comments
 
-The files in this folder package and accurately describe the existing pilot. They do not make the additional analyses below appear complete.
+This version adds a larger reproducible synthetic evaluation and updates the first draft. It remains a **synthetic, off-chain course pilot**. It does not claim to implement a deployed trusted-AI defense or blockchain system. The first draft is not final until the instructor reviews these changes.
 
-## Addressed in this draft/package
+## Addressed in the current revision
 
-- Narrowed scope to off-chain detection in synthetic rating data; the AI detects suspicious accounts, while the simulated reputation score is an arithmetic mean.
-- Corrected the `Sybil in the Haystack` author list to Moritz Platt and Peter McBurney (not a single author and not Daniel Platt); DOI and final issue metadata are in the RIS file.
-- Stated the threat model and the simulator's fixed event budget, fixed group size, 30 seed split, model parameters, pooled validation threshold rule, and inflation calculation.
-- Added exact per-network held-out metric rows and exact rerun instructions.
-- Added and ran four standard-library invariant tests; added two SVG summary plots with 95% intervals for the existing six-network pilot.
-- Added selected literature comparison, a source-to-claim note, search log, and bibliographic RIS export.
-- Reported uncertainty intervals for six held-out networks and the number meeting both numeric thresholds.
+- **Scope and threat model:** the paper states that the reputation score is an arithmetic mean, the classifier detects account-level patterns, and the simulator has no real identity verification or blockchain. It distinguishes Sybil identities controlled by one adversary from the simulated coordinated rating behavior.
+- **Primary and robustness questions:** the primary question is evaluated under the original generator; a separate, independently parameterized less-bursty scenario uses new seeds, dense honest communities, and group sizes 5 and 20. The original model and threshold remain frozen in this alternate test.
+- **Paired comparison and metric:** matched clean and attacked networks use the same account ages, honest event records, target set, and event budget. Inflation, adjusted inflation, percentage reduction, zero/no-score treatment, and mean-of-network-ratios are defined in the paper and code.
+- **Evaluation scale and baselines:** 30 independent test networks per attacker share are reported for the original scenario; 30 per share and group-size condition for the alternate scenario. Comparisons include age-only, no-age, non-graph, rule-based, and five leave-one-feature-out models, each with a separately selected validation threshold. A separate 30-network all-honest control is included.
+- **Pattern-specific results and harms:** separate overt/quieter recall, valid ratings removed, honest rank movement, and accounts with fewer than three ratings are reported. Oracle removal is a ceiling benchmark; half-weighting is a counterfactual, not a validated review policy.
+- **Explainability and figures:** standardized coefficients, validation precision-recall data/plot, and one true-positive and one honest false-positive feature-contribution example are included. Results include means, SDs, 95% intervals, ranges, and per-network rows.
+- **Reproducibility:** the public repository includes source, scripts, compressed generated event and account datasets, per-network results, exact seed ranges, run commands, figures, a test suite, and the Word draft.
+- **Paper formatting:** the abstract, introduction, related work, methods, results, discussion, and conclusion are within the lecturer’s suggested word ranges; references are numbered in first-citation order.
+- **Selected citation correction:** the Platt–McBurney author list and DOI metadata were corrected in the bibliography export. A source-to-claim map and search log are present.
 
-## Still required before this can be treated as a completed revised submission
+## Still open before a final or publication-ready paper
 
-1. Run and report separate overt-versus-quieter attacker results; current attack patterns are mixed and not attributed in saved results.
-2. Add an independently designed, less separable robustness condition, varied collusion group sizes, and at least 20–30 held-out networks per condition if feasible, with a frozen model and new seeds.
-3. Add and compare a non-ML defense, an age-only model, and feature ablations; test a no-attack control and an oracle-removal benchmark.
-4. Report honest ratings removed, honest reputation/rank changes, insufficient-evidence cases, representative false positives, and a less harmful alternative to blanket removal.
-5. Add the validation operating-point/precision-recall plot, standardized coefficients and example-level explanations. The current model code has no early-stopping convergence check.
-6. Complete a documented search in the databases requested by the instructor (Scopus, Web of Science, IEEE Xplore, ACM Digital Library, and eLIBRARY), and read/record the primary papers in Zotero or another reference manager.
-7. **Repository published.** Public URL: https://github.com/4kingsley/sybil-reputation-pilot. The current package is being frozen as `v0.1.3-public`; provide that tag URL to the instructor.
-8. Confirm the required UDC code and complete author contact/address details with the instructor or university template. They were not supplied in the materials available here.
+1. Search Scopus, Web of Science, IEEE Xplore, ACM Digital Library, and eLIBRARY using institutional access; record actual dates, queries, inclusion criteria, and results. The present search log discloses that these searches were not completed.
+2. Read and verify every cited paper against the publisher copy and import/organize it in Zotero, Mendeley, or another manager. The `.ris` file is importable, but it does not prove that the student has read the sources or that a manager library has been created.
+3. Expand recent related work, including robust aggregation and additional 2025–2026 papers where relevant. SybilRank, SybilSCAR, and one 2026 Ethereum study were added after checking primary records; the literature table is still selected rather than comprehensive.
+4. Interpret the leave-one-feature-out comparisons cautiously: predictors can be correlated and each ablation has its own validation-selected threshold, so these results are not causal feature effects.
+5. Independently validate the custom logistic-regression implementation against a trusted library or a documented hand calculation, and add convergence/optimization diagnostics. No early stopping or convergence test is currently used.
+6. Add a precise system architecture and trust-boundary diagram if the course requires one. The paper currently limits its claims to an off-chain simulation and does not model storage, feature computation, model operation, review, or appeals.
+7. Replace the marked UDC, postal-address, and phone placeholders using the official template or confirmed university details. Do not guess these fields.
 
-Until these are done, describe this as a first draft and pilot result, not a validated trusted-AI defense or a blockchain implementation.
+## Reviewer interpretation
 
+The revised results support scenario-specific findings only. The original-pattern results are substantially stronger than results in the alternate less-bursty scenario. No claim is made that the model is robust to real adversaries, that a human-review policy is safe, or that blockchain security has been demonstrated. The instructor's approval is still pending.

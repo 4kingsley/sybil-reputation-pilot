@@ -53,11 +53,13 @@ def attacked_events(seed, share, base_events):
         event_lists[event[0]].append(event)
     rng = random.Random(200_000 + seed * 101 + int(share * 1000))
     burst_bin = rng.randrange(100)
+    quiet_users = set()
     for group_index, group in enumerate(groups):
         target = group[0]
         # Half of the identities use a quieter collusion pattern: they still
         # reinforce the selected target, but spread other ratings and timing.
         quiet = set(rng.sample(group, len(group) // 2))
+        quiet_users.update(quiet)
         for node in group:
             replacements = []
             for j in range(EVENTS_PER_USER):
@@ -79,7 +81,7 @@ def attacked_events(seed, share, base_events):
             event_lists[node] = replacements
     events = [event for per_user in event_lists for event in per_user]
     assert len(events) == TOTAL_EVENTS
-    return events, attackers, targets
+    return events, attackers, targets, quiet_users
 
 
 def get_features(events, ages):
@@ -183,7 +185,7 @@ def main():
     for seed in SEEDS:
         quality, ages, honest_events = make_base(seed)
         for share in SHARES:
-            events, attackers, targets = attacked_events(seed, share, honest_events)
+            events, attackers, targets, _quiet_users = attacked_events(seed, share, honest_events)
             feats = get_features(events, ages)
             labels = [int(i in attackers) for i in range(N)]
             if seed in TRAIN_SEEDS:

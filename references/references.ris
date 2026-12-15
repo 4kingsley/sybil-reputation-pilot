@@ -85,6 +85,50 @@ DO  - 10.1145/775152.775242
 UR  - https://doi.org/10.1145/775152.775242
 ER  -
 
+TY  - CONF
+AU  - Cao, Qiang
+AU  - Sirivianos, Michael
+AU  - Yang, Xiaowei
+AU  - Pregueiro, Tiago
+TI  - Aiding the Detection of Fake Accounts in Large Scale Social Online Services
+T2  - Proceedings of the 9th USENIX Symposium on Networked Systems Design and Implementation
+SP  - 197
+EP  - 210
+PB  - USENIX Association
+PY  - 2012
+UR  - https://www.usenix.org/conference/nsdi12/technical-sessions/presentation/cao
+ER  -
+
+TY  - JOUR
+AU  - Wang, Binghui
+AU  - Jia, Jinyuan
+AU  - Zhang, Le
+AU  - Gong, Neil Zhenqiang
+TI  - Structure-Based Sybil Detection in Social Networks via Local Rule-Based Propagation
+JO  - IEEE Transactions on Network Science and Engineering
+VL  - 6
+IS  - 3
+SP  - 523
+EP  - 537
+PY  - 2019
+DO  - 10.1109/TNSE.2018.2813672
+UR  - https://doi.org/10.1109/TNSE.2018.2813672
+ER  -
+
+TY  - JOUR
+AU  - Bartnicki, Michał
+AU  - Chudziak, Jarosław A.
+TI  - Do Classifiers and Compression Agree? A Leakage-Aware Comparison of Sybil Detection on Ethereum
+JO  - International Journal of Electronics and Telecommunications
+VL  - 72
+IS  - 4
+SP  - 1
+EP  - 10
+PY  - 2026
+DO  - 10.24425/ijet.2026.7381
+UR  - https://doi.org/10.24425/ijet.2026.7381
+ER  -
+
 TY  - JOUR
 AU  - Hasan, Omar
 AU  - Brunie, Lionel
@@ -165,16 +209,4 @@ CY  - Gaithersburg, MD
 PY  - 2023
 DO  - 10.6028/NIST.AI.100-1
 UR  - https://doi.org/10.6028/NIST.AI.100-1
-ER  -
-
-TY  - BOOK
-AU  - Hastie, Trevor
-AU  - Tibshirani, Robert
-AU  - Friedman, Jerome
-TI  - The Elements of Statistical Learning: Data Mining, Inference, and Prediction
-ET  - 2
-PB  - Springer
-PY  - 2009
-DO  - 10.1007/978-0-387-84858-7
-UR  - https://doi.org/10.1007/978-0-387-84858-7
 ER  -

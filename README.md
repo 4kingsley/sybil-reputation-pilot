@@ -2,63 +2,57 @@
 
 **Author:** Okeke Uchenna Kingsley  
 **Course:** Trusted AI for Blockchain Systems  
-**Status:** educational synthetic simulation; not a deployed blockchain defense
+**Status:** synthetic, off-chain research pilot
 
-This repository reproduces the Stage 4 pilot results reported in the accompanying first paper draft. It contains a standard-library Python simulation, exact per-network held-out results, aggregate tables and confidence intervals, two SVG summary plots, basic invariant tests, a RIS reference export, and a source-to-claim note. The present code does **not** implement the additional baselines, robustness scenarios, human review, or blockchain integration requested in the instructor's annotated feedback. See [`docs/REVISION_STATUS.md`](docs/REVISION_STATUS.md) before interpreting the results.
+This repository contains the first paper draft and reproducible artifacts for a synthetic study of an interpretable classifier for coordinated rating behavior. The simulated reputation score is an arithmetic mean. The model flags accounts; the study does not implement a blockchain, real identity verification, human review, or an appeal process. Read [`docs/REVISION_STATUS.md`](docs/REVISION_STATUS.md) for what changed and what remains open.
 
-## Run
+## Reproduce the analyses
 
-Requires Python 3.10 or later; no third-party Python packages are used.
+Requires Python 3.10 or later; the revision was run with Python 3.12.3. No third-party Python packages are needed.
 
-From this repository directory:
+From the repository root:
 
 ```sh
 python3 src/run_experiment.py
 python3 src/summarize.py
 python3 src/plot_results.py
+python3 src/extended_revision_experiments.py
+python3 src/summarize_extended.py
+python3 src/plot_extended.py
+python3 src/make_explanation_example.py
+python3 src/export_datasets.py
 python3 -m unittest discover -s tests -v
 ```
 
-This takes approximately a minute on a typical laptop and overwrites:
+The extended run fits the model on the fixed training seeds, chooses thresholds on validation seeds, and evaluates on new held-out seeds. The alternate scenario uses additional new seeds and the original full model/threshold without refitting. Each data file records the seed and condition. Scripts do not access the network.
 
-- `data/summary.csv` — means by attacker share, with the mean and sample SD of per-network inflation reduction.
-- `data/per_network_results.csv` — one row per held-out network and attacker share, including confusion counts and all score quantities used in the inflation calculation.
-- `data/summary_with_ci.csv` — mean, sample SD, range, and 95% Student-t interval for every saved metric, plus the number of networks meeting both thresholds.
+## Study design
 
-The script fixes all seed ranges and model settings in its source. It prints the frozen validation threshold and the aggregate metrics. It does not access the network or use external data.
+- 1,000 synthetic accounts and a fixed 10,000 directed rating events per network.
+- Attacker shares: 5%, 10%, and 20%.
+- Training seeds: 0–17; validation seeds: 18–23; original-pattern test seeds: 24–53; all-honest control seeds: 24–53; alternate robustness seeds: 84–113.
+- Original collusion groups have size 10. The alternate scenario uses group sizes 5 and 20, less-bursty attack ratings, and dense ten-account honest communities. The full model and operating threshold are frozen before this alternate test.
+- The full logistic model uses five observed features: reciprocity, local neighbor density, burst concentration, account age, and outgoing-neighbor diversity. Comparisons include age-only, no-age, non-graph, a simple rule score, and five separately retrained leave-one-feature-out models.
+- Each model's threshold is chosen on validation data by maximizing pooled F1 under a pooled honest-account FPR ceiling of 5%; ties favor recall and then the higher threshold.
+- Inflation reduction is calculated for each network from paired attacked and clean target scores, then averaged across networks. See the paper and scripts for formulas and missing-score handling.
 
-## Experiment specification
+## Data and outputs
 
-- 1,000 synthetic identities and 10 rating events per identity (10,000 events/network).
-- Attacker shares: 5%, 10%, and 20%; colluding groups are formed in groups of ten, with a final smaller group where needed.
-- Thirty seeds: 0–17 training, 18–23 validation, 24–29 held-out testing. The same base-seed mechanism supplies the matched no-attack ratings and account ages.
-- Logistic regression uses five features: directed-edge reciprocity, local neighbor density, rating-time-bin concentration, account age, and outgoing-neighbor diversity. Feature calculations use observed events and account ages; they do not receive ground-truth labels or colluding-group membership.
-- Training-only standardization; class-balanced weighted logistic loss; zero initialization; 100 gradient-descent epochs; initial learning rate 0.16 decayed by `1 / (1 + 0.012 * epoch)`; L2 coefficient 0.001 on feature weights. There is no early-stopping convergence check.
-- The validation threshold maximizes pooled F1 subject to pooled honest-user FPR ≤ 5%; ties are resolved by recall, then the larger threshold. The selected threshold is frozen for the six test seeds.
-- Reputation is the arithmetic mean of ratings received by selected attack targets. Inflation is attacked mean minus matched clean mean. Per-network reduction is `1 - adjusted_inflation / baseline_inflation`; the table averages these six per-network ratios (mean of ratios). An account flag removes all its ratings in the offline adjusted calculation. Targets with no remaining ratings receive score 0.
+- `data/synthetic_events.csv.gz` — generated clean and attacked held-out event records for both scenarios.
+- `data/synthetic_accounts.csv.gz` — synthetic account ages, simulated quality, and ground-truth labels for those conditions.
+- `data/extended_test_networks.csv` and `data/extended_robustness_networks.csv` — raw network-level metric rows, including confusion counts and outcome/harm metrics.
+- `data/extended_test_summary.csv`, `data/extended_robustness_summary.csv`, and `data/extended_no_attack_summary.csv` — mean, SD, range, 95% intervals, and criteria counts where applicable.
+- `data/extended_confusion_summary.csv` and `data/extended_robustness_confusion_summary.csv` — per-condition confusion-matrix counts.
+- `data/validation_precision_recall.csv` and `data/extended_thresholds.csv` — validation curve data and frozen operating thresholds.
+- `data/model_coefficients.csv` and `data/illustrative_explanations.csv` — standardized coefficients and example-level logit contributions for one true positive and one honest dense-community false positive.
+- `figures/` — SVGs for the initial pilot and extended validation/results.
+- `paper/Stage5_Okeke_v1.docx` — the current first draft.
+- `references/references.ris` — an importable bibliography file for a reference manager; it is not itself proof of a Zotero/Mendeley library or source reading.
 
-## Reproducibility and limitations
+`src/export_datasets.py` deterministically regenerates the compressed data. Clean records are saved once per seed and scenario and matched by the common seed to each attacked condition; attacked events retain the original fixed event budget.
 
-The per-network CSV is the raw held-out **metric** output, not a dump of all 10,000 generated events for every simulation. Those events are regenerated deterministically by the script. The reported test sample is six networks per condition, not the 20–30 suggested by the reviewer. It mixes overt and quieter attacker behaviors within a network, so no separate pattern-specific result is claimed. It has no no-attack detector evaluation, age-only baseline, non-ML defense comparison, removal-harm metrics, or unseen-pattern test. The offline blanket-removal calculation is not a tested human-review process. No blockchain ledger, consensus, privacy-preserving computation, or smart contract is implemented.
+## Public repository
 
-**Public repository:** https://github.com/4kingsley/sybil-reputation-pilot  
-**Frozen pilot snapshot:** tag `v0.1.3-public` (published with this README update). Use the tag link when citing this exact version. The paper draft is included under `paper/` and is also available as a separate Word file for email submission.
+https://github.com/4kingsley/sybil-reputation-pilot
 
-## Contents
-
-- `src/run_experiment.py` — complete simulation, model fitting, threshold selection, evaluation and CSV export.
-- `src/summarize.py` — computes the per-condition uncertainty summary from per-network rows.
-- `src/plot_results.py` — regenerates two SVG plots with network-level 95% intervals.
-- `tests/test_simulation.py` — checks basic determinism, event counts, feature bounds, and probability output.
-- `data/per_network_results.csv`, `data/summary.csv` — generated outputs (produced by the run command).
-- `data/original_stage4_summary.csv` — previously reported aggregate values, retained for comparison.
-- `figures/` — SVG plots of held-out inflation reduction and false-positive rates.
-- `references/references.ris` — bibliographic import file for Zotero, Mendeley or similar.
-- `docs/source_to_claim_notes.md` — what each selected source is used to support; verify full text and save/read sources in your reference manager before claiming completion of that requirement.
-- `docs/search_log.md` — actual search scope and database-access limitations.
-- `docs/REVISION_STATUS.md` — outstanding reviewer requests and claim boundaries.
-- `docs/REVIEW_RESPONSE.md` — a point-by-point status map separating completed revisions from unrun analyses.
-- `docs/PUBLISHING_GUIDE.md` — repository publication and version tags.
-- `src/rule_baseline_reference_only.py` — retained source file for a rule-based idea; it is not run by the reported experiment and its results are not included.
-- `paper/Stage5_Okeke_v1_First_Draft.docx` — the current first paper draft; it still identifies additional reviewer-requested work as outstanding.
-
+See [`docs/REVIEW_RESPONSE.md`](docs/REVIEW_RESPONSE.md), [`docs/search_log.md`](docs/search_log.md), and [`docs/source_to_claim_notes.md`](docs/source_to_claim_notes.md). The remaining student tasks are to perform institutional database searches, read and organize the sources in a reference manager, and fill the marked UDC/contact fields if required. Independent model validation and a system architecture diagram also remain open.
