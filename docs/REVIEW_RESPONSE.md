@@ -8,6 +8,6 @@
 | Distinguish honest-account FPR from the fraction of all flags that were honest. | The Results section defines both denominators and reports them separately. | Addressed in draft. |
 | Independently compare the custom logistic model with an established library; report convergence and recalculate one paired result, including zero-rating handling. | The custom fit did not converge after 100 steps. A same-split scikit-learn LBFGS comparison is documented; Version 2 outcomes use the converged library model. The saved seed-24 paired network was independently recalculated and matches exactly. Zero-score treatment for unrated targets is documented. | Addressed in draft and repository. |
 | Complete focused literature searches and explain how close papers differ. | A focused open scholarly-web search log and a selected comparison table have been added. | Partly addressed: direct searches in relevant academic databases remain to be performed and documented. |
-| Submit Version 2 and updated repository by 25 December 2026. | Draft and repository updates are prepared locally. | Not yet submitted or pushed; attach the student's actual reference-manager library/export and send after final review. |
+| Submit Version 2 and updated repository by 25 December 2026. | The V2 draft links to the pinned code and results commit. | Email not yet sent. Attach the student's updated reference-manager export after final review. |
 
 This response table distinguishes changes made in the working files from actions that still require the student's university access or email account.
