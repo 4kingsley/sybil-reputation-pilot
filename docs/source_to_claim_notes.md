@@ -15,5 +15,6 @@ The numbers match the Version 2 paper and its RIS export. Verify the full texts 
 | Zheng et al. [12] | Examines dispersed elite Sybil attacks in review networks. The pilot uses generated attacks. |
 | NIST AI RMF [13] | Provides general context on validity, transparency and accountability. The simulation does not evaluate governance or appeals. |
 | Yu et al. / MRFS [14] | Uses unsupervised bipartite subgraph detection and evaluates user and item detection with F1 on rating datasets with injected fraud. The pilot measures paired score changes and honest-account FPR. |
+| Kudo et al. [15] | Evaluate graph convolution against rating-network classifiers using AUC, including newly observed users. Our study measures paired score changes and honest-account FPR. |
 
-The focused comparison is in Table 1. Search coverage and remaining database work are recorded in `search_log.md`.
+The focused comparison is in the related-work text and Table 1. Search coverage and remaining database work are recorded in `search_log.md`.

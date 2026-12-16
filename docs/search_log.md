@@ -16,12 +16,31 @@ Search date 16 December 2026. The review focuses on reputation inflation and gra
 
 The selected comparison also uses foundational Sybil, reputation, and trust papers and the NIST framework for context. The bibliography contains 14 records. Two candidate sources were excluded because their publisher metadata could not be verified reliably.
 
-## Remaining search work
+## Additional focused search, 16 December 2026
 
-These searches used a web search interface to find academic and publisher records. Direct searches in the university's subscribed databases and the native DBLP search interface were not completed. The native DBLP search pages were inaccessible through the available web tool. Record actual results from the databases you can access, including date, exact query, number screened, studies retained, and reasons. Useful queries include
+The interface was web search over publicly indexed scholarly records and publisher pages. The DBLP-indexed query below searched indexed DBLP pages. Direct subscription-database searches were not performed. Search engines do not provide a reliable total screening count, so no database-wide counts are claimed.
 
-1. `("reputation system" OR "rating platform" OR "online reviews") AND (inflation OR manipulation OR collusion OR fraud) AND (graph OR network)`
-2. `("fraudulent user" OR Sybil OR collusion OR "review campaign") AND (ratings OR reviews) AND (graph OR network)`
-3. `("reputation inflation" OR "rating manipulation") AND (screening OR detection OR filtering) AND (ratings OR reviews)`
+| Interface | Exact query | Decision |
+|---|---|---|
+| Web search, IEEE-indexed pages | `site:ieeexplore.ieee.org rating network sybil detection reputation inflation graph` | Reviewed IEEE results. Excluded mobile-network and physical-layer studies because their outcomes do not measure rating inflation or screening in rating networks. |
+| Web search, DBLP-indexed pages | `site:dblp.org graph rating network fraudulent users REV2 BIRDNEST` | Kept REV2 and BIRDNEST for graph or rating-based fraud screening. The indexed ASONAM record also led to Kudo et al. |
+| Web search | `"reputation inflation" online ratings empirical study marketplace Filippas ratings inflation` | Kept Filippas et al. for decomposing rating changes over time. Identified Janssen and Ribar as a related contextual study of inflation. |
+| Web search | `"rating networks" "fraudulent user" graph detection ratings fraud REV2 BIRDNEST` | Kept Kudo et al. after opening the Springer full text. Their graph model is a direct comparison for rating-network screening. |
+| Web search | `"rating" "fraud" "bipartite" graph detection rating manipulation review network reputation inflation` | Kept MRFS for user and item detection in rating graphs. Excluded non-rating fraud applications. |
+| Web search, ACM-indexed pages | `site:dl.acm.org "rating platforms" fraudulent user prediction graph ratings` | Checked related records against publisher or author pages. Retained REV2. |
 
-Use the syntax supported by the database. Keep relevant rating-network studies and studies directly measuring inflation. Exclude protocol-only studies without rating outcomes from the focused comparison. Open and read retained papers before citing them. No claim of full-text reading is made for records only checked through an abstract or metadata page.
+### Full-text comparison and decisions
+
+- **Filippas, Horton and Golden (2022)**, [published article](https://doi.org/10.1287/mksc.2022.1350). The author-hosted article uses marketplace feedback over time and separates changes in satisfaction from inflation. Our synthetic experiment measures score changes under simulated manipulation and the fraction of honest accounts flagged.
+- **Kudo, Nishiguchi and Toriumi (2020)**, [Springer full text](https://doi.org/10.1007/s13278-020-00697-w). The article evaluates graph convolution on rating networks against REV2 and other models using AUC, including a setting with newly observed users. We use a logistic screening model and report paired inflation reduction and honest-account FPR. Added as reference 15.
+- **Janssen and Ribar (2025)**, [Cambridge full text](https://doi.org/10.1017/jwe.2025.10090). The study compares numerical ratings with predictions from review text on Vivino. It is relevant context for inflation, but was excluded from the core graph-screening comparison because it does not test the proposed Sybil screening intervention.
+- **MRFS (2024)**, [published record](https://doi.org/10.1109/TCSS.2022.3233821). Kept for its bipartite rating graph and user/item detection evaluation. Its detection outcomes differ from our paired score-change outcome.
+
+The retained records are in `references/references.ris`. Import into Zotero, merge duplicates, and read the selected full texts. If the instructor specifically expects a native database search, run the queries below in an accessible academic database and record the actual results.
+
+### Suggested native database queries
+
+1. `("reputation inflation" OR "rating inflation") AND (ratings OR reviews)`
+2. `(Sybil OR collusion OR "fraudulent user") AND (rating OR review) AND (graph OR network)`
+
+Record the database, date, exact syntax, results screened, retained studies and reasons. These suggested searches have not been recorded as completed.

@@ -212,3 +212,16 @@ PY  - 2024
 DO  - 10.1109/TCSS.2022.3233821
 UR  - https://doi.org/10.1109/TCSS.2022.3233821
 ER  -
+
+TY  - JOUR
+AU  - Kudo, Wataru
+AU  - Nishiguchi, Mao
+AU  - Toriumi, Fujio
+TI  - GCNEXT: graph convolutional network with expanded balance theory for fraudulent user detection
+JO  - Social Network Analysis and Mining
+VL  - 10
+PY  - 2020
+DO  - 10.1007/s13278-020-00697-w
+UR  - https://doi.org/10.1007/s13278-020-00697-w
+N1  - Article 85
+ER  -

@@ -16,7 +16,7 @@
 
 ## Still required before sending Version 2
 
-1. **Student's university database searches:** Direct searches in subscribed databases were not completed. Use university access to search relevant databases and record the actual search date, exact query, screening counts, and kept studies in `search_log.md`.
+1. **Student's university database searches:** Public indexed scholarly searches are documented in search_log.md. Direct searches in subscription databases were not completed. Use university access to search relevant databases and record the actual search date, exact query, screening counts, and kept studies in `search_log.md`.
 2. **Read and verify sources:** Open and read the papers used in the literature review and check their details against publisher or conference records. Import the verified RIS records into the student's Zotero collection. An RIS export alone is not proof of reading or a complete manager library.
 3. **Check the paper file:** Confirm the Word draft opens and that tables, figures, citations, affiliation, and UDC display correctly. UDC 004.056 is a provisional information-security classification; ask the instructor or library if the course requires an officially assigned code.
 4. **Public repository:** The V2 paper is included at `paper/Stage5_Okeke_v2.docx` with a permanent link to the code and results commit.
