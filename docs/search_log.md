@@ -1,36 +1,27 @@
-# Literature search log for the first draft
+# Focused literature search log
 
-**Date recorded:** 15 December 2026  
-**Purpose:** verify bibliographic metadata and identify core sources for a short pilot-paper draft.
+Search date 16 December 2026. The review focuses on reputation inflation and graph or behavioral screening in rating networks.
 
-## Searches actually performed
+## Searches completed
 
-Web searches used these topic queries:
+| Search interface | Query | Decision and reason |
+|---|---|---|
+| Open web academic search | `"reputation inflation" Sybil attack rating systems graph` | Kept Filippas et al. because they measure rating inflation over time. The author page and MIT record identify the published article. |
+| Open web academic search | `REV2 Fraudulent User Prediction in Rating Platforms WSDM 2018 authors DOI` | Kept REV2 because it uses rating networks and behavioral information to identify fraudulent users. The Stanford author page and paper provide the citation and evaluation details. |
+| Open web academic search | `BIRDNEST Bayesian Inference Ratings-Fraud Detection SDM 2016 DOI Hooi Shah Beutel` | Kept BIRDNEST because it combines rating profiles and timing. The SIAM proceedings record provides the citation and evaluation description. |
+| Open web academic search, including indexed DBLP records | `"REV2: Fraudulent User Prediction in Rating Platforms" DOI` and `"Structure-Based Sybil Detection in Social Networks via Local Rule-Based Propagation" DOI` | Kept REV2 and SybilSCAR. The DBLP and university records helped check the published details. SybilSCAR provides a social-graph comparison. |
+| Open web academic search | `site:ndss-symposium.org "Smoke Screener or Straight Shooter" authors` | Kept the NDSS study because it examines dispersed review-network attacks. |
+| Open web search restricted to DBLP records | `site:dblp.org/rec "rating fraud" graph detection`, `site:dblp.org/rec "reputation inflation" ratings`, and `site:dblp.org/rec "fraudulent user" rating network` | Kept Yu et al. MRFS because it directly studies fraud in bipartite rating graphs. Opened the author-hosted paper to compare its injected-fraud datasets, F1 outcomes, and baselines with this study. Other hits were screened for relevance. |
+| Open web academic search | `site:usenix.org "Aiding the Detection of Fake Accounts"` | Kept SybilRank for its social-graph setting and deployment comparison. The USENIX proceedings record was opened. |
 
-- `Sybil attacks reputation systems Douceur 2002 paper DOI`
-- `SybilGuard Yu Kaminsky Gibbons Flaxman 2006 paper DOI`
-- `SybilLimit Yu Kaminsky Gibbons Flaxman 2008 paper DOI`
-- `Sybil in the Haystack paper Platt McBurney author DOI`
-- `Hasan Brunie Bertino privacy preserving reputation blockchain survey 2022 DOI`
-- `smart contracts blockchain based reputation systems systematic literature review DOI`
-- `EigenTrust reputation management P2P systems Kamvar Schlosser Garcia-Molina 2003 DOI`
+The selected comparison also uses foundational Sybil, reputation, and trust papers and the NIST framework for context. The bibliography contains 14 records. Two candidate sources were excluded because their publisher metadata could not be verified reliably.
 
-Publisher/primary pages were consulted for the final metadata of the Sybil-in-the-Haystack review, SybilGuard, the blockchain reputation systematic review, and EigenTrust; the NIST framework and other cited records were checked against their issuing/publisher records or DOI metadata where available. Reference URLs and DOIs are in `references/references.ris`.
+## Remaining search work
 
-## Not searched in this pass
+These searches used a web search interface to find academic and publisher records. Direct searches in the university's subscribed databases and the native DBLP search interface were not completed. The native DBLP search pages were inaccessible through the available web tool. Record actual results from the databases you can access, including date, exact query, number screened, studies retained, and reasons. Useful queries include
 
-Scopus, Web of Science, IEEE Xplore, ACM Digital Library and eLIBRARY were **not** searched systematically for this draft. No complete query/date/screening log exists for those databases, and no claim is made that the 2025–2026 literature has been comprehensively reviewed. Search access was not established in this workspace. The student should perform and record those searches if required by the instructor.
+1. `("reputation system" OR "rating platform" OR "online reviews") AND (inflation OR manipulation OR collusion OR fraud) AND (graph OR network)`
+2. `("fraudulent user" OR Sybil OR collusion OR "review campaign") AND (ratings OR reviews) AND (graph OR network)`
+3. `("reputation inflation" OR "rating manipulation") AND (screening OR detection OR filtering) AND (ratings OR reviews)`
 
-## Selection and inclusion
-
-The selected sources are foundational Sybil analysis, social-graph defenses, reputation-system security, distributed reputation aggregation, blockchain reputation surveys, a review of consensus Sybil resistance, one user-review Sybil detection study, one social-network ML study, and NIST trustworthy-AI guidance. Sources were selected for relevance to concepts used in the paper, not because their reported metrics are directly comparable to this synthetic experiment. This is a small, purpose-driven reading set, not a completed systematic review.
-
-
-## Additional targeted web searches (15 December 2026)
-
-These open-web checks were used to verify reviewer-suggested comparison sources; they are not a substitute for the required institutional database search.
-
-- Queries: `SybilRank Sybil detection social network paper DOI original paper`; `SybilSCAR Sybil detection paper DOI original paper`; `robust aggregation collusion reputation systems median ratings survey paper DOI`; `2025 Sybil attack collusion reputation systems blockchain detection paper`; `2026 Sybil attack detection reputation systems AI paper`.
-- Opened primary or institutional records for SybilRank (USENIX NSDI 2012), SybilSCAR (IEEE TNSE, DOI 10.1109/TNSE.2018.2813672), and the 2026 IJET Ethereum leakage-aware comparison (DOI 10.24425/ijet.2026.7381). The latter is relevant but covers airdrop-wallet detection rather than reputation ratings.
-- The papers were opened to verify their stated setting, method, and publication metadata for this draft. The student still needs to read and save each cited paper in Zotero/Mendeley or another reference manager.
-- Scopus, Web of Science, IEEE Xplore, ACM Digital Library, and eLIBRARY were not searched in this session; no comprehensive search or screening is claimed.
+Use the syntax supported by the database. Keep relevant rating-network studies and studies directly measuring inflation. Exclude protocol-only studies without rating outcomes from the focused comparison. Open and read retained papers before citing them. No claim of full-text reading is made for records only checked through an abstract or metadata page.

@@ -1,29 +1,25 @@
-# Revision status for the instructor's comments
+# Version 2 revision status
 
-This version adds a larger reproducible synthetic evaluation and updates the first draft. It remains a **synthetic, off-chain course pilot**. It does not claim to implement a deployed trusted-AI defense or blockchain system. The first draft is not final until the instructor reviews these changes.
+**Paper:** *Measuring Reputation Inflation and False Positives with Graph-Based Sybil Detection*
+**Scope:** focused synthetic, off-chain course simulation. The results do not establish effectiveness on real platforms or blockchain security.
 
-## Addressed in the current revision
+## Addressed in the working Version 2
 
-- **Scope and threat model:** the paper states that the reputation score is an arithmetic mean, the classifier detects account-level patterns, and the simulator has no real identity verification or blockchain. It distinguishes Sybil identities controlled by one adversary from the simulated coordinated rating behavior.
-- **Primary and robustness questions:** the primary question is evaluated under the original generator; a separate, independently parameterized less-bursty scenario uses new seeds, dense honest communities, and group sizes 5 and 20. The original model and threshold remain frozen in this alternate test.
-- **Paired comparison and metric:** matched clean and attacked networks use the same account ages, honest event records, target set, and event budget. Inflation, adjusted inflation, percentage reduction, zero/no-score treatment, and mean-of-network-ratios are defined in the paper and code.
-- **Evaluation scale and baselines:** 30 independent test networks per attacker share are reported for the original scenario; 30 per share and group-size condition for the alternate scenario. Comparisons include age-only, no-age, non-graph, rule-based, and five leave-one-feature-out models, each with a separately selected validation threshold. A separate 30-network all-honest control is included.
-- **Pattern-specific results and harms:** separate overt/quieter recall, valid ratings removed, honest rank movement, and accounts with fewer than three ratings are reported. Oracle removal is a ceiling benchmark; half-weighting is a counterfactual, not a validated review policy.
-- **Explainability and figures:** standardized coefficients, validation precision-recall data/plot, and one true-positive and one honest false-positive feature-contribution example are included. Results include means, SDs, 95% intervals, ranges, and per-network rows.
-- **Reproducibility:** the public repository includes source, scripts, compressed generated event and account datasets, per-network results, exact seed ranges, run commands, figures, a test suite, and the Word draft.
-- **Paper formatting:** the abstract, introduction, related work, methods, results, discussion, and conclusion are within the lecturer’s suggested word ranges; references are numbered in first-citation order.
-- **Selected citation correction:** the Platt–McBurney author list and DOI metadata were corrected in the bibliography export. A source-to-claim map and search log are present.
+- Replaced the title with the registered course title and aligned the abstract, research question, and conclusion around inflation reduction and honest-account FPR. Precision and recall are supporting measures.
+- Identified the 30% reduction and 5% FPR limits as course-project criteria, not general standards.
+- Explained ordinary mean ratings as the no-screening baseline and applied the same network's frozen flag set to paired attacked and clean records.
+- Reported the original and harder synthetic conditions side by side, with means, 95% Student-t intervals, and counts meeting both criteria.
+- Explained the distinction between the fraction of honest accounts flagged (FPR) and the fraction of all flags that were honest.
+- Replaced the non-converged custom 100-step estimator with a converged scikit-learn LBFGS model for Version 2. The independent comparison used the same training, validation, and test splits and documents meaningful differences.
+- Independently recalculated the paired outcome for seed 24 at 5% attacker share from archived event records. It exactly matches the saved result. Targets with no remaining ratings receive score zero; none in this network had zero before or after filtering.
+- Updated the Zotero-compatible RIS export, selected-literature table, search log, scripts, summaries, figures, and paper draft.
 
-## Still open before a final or publication-ready paper
+## Still required before sending Version 2
 
-1. Search Scopus, Web of Science, IEEE Xplore, ACM Digital Library, and eLIBRARY using institutional access; record actual dates, queries, inclusion criteria, and results. The present search log discloses that these searches were not completed.
-2. Read and verify every cited paper against the publisher copy and import/organize it in Zotero, Mendeley, or another manager. The `.ris` file is importable, but it does not prove that the student has read the sources or that a manager library has been created.
-3. Expand recent related work, including robust aggregation and additional 2025–2026 papers where relevant. SybilRank, SybilSCAR, and one 2026 Ethereum study were added after checking primary records; the literature table is still selected rather than comprehensive.
-4. Interpret the leave-one-feature-out comparisons cautiously: predictors can be correlated and each ablation has its own validation-selected threshold, so these results are not causal feature effects.
-5. Independently validate the custom logistic-regression implementation against a trusted library or a documented hand calculation, and add convergence/optimization diagnostics. No early stopping or convergence test is currently used.
-6. Add a precise system architecture and trust-boundary diagram if the course requires one. The paper currently limits its claims to an off-chain simulation and does not model storage, feature computation, model operation, review, or appeals.
-7. Replace the marked UDC, postal-address, and phone placeholders using the official template or confirmed university details. Do not guess these fields.
+1. **Student's university database searches:** Direct searches in subscribed databases were not completed. Use university access to search relevant databases and record the actual search date, exact query, screening counts, and kept studies in `search_log.md`.
+2. **Read and verify sources:** Open and read the papers used in the literature review and check their details against publisher or conference records. Import the verified RIS records into the student's Zotero collection. An RIS export alone is not proof of reading or a complete manager library.
+3. **Check the paper file:** Confirm the Word draft opens and that tables, figures, citations, affiliation, and UDC display correctly. UDC 004.056 is a provisional information-security classification; ask the instructor or library if the course requires an officially assigned code.
+4. **Update the public repository:** The V2 paper is included at `paper/Stage5_Okeke_v2.docx`. Review the final changes, then publish them to the public repository.
+5. **Email submission:** Attach the Version 2 `.docx`, include the updated repository link, and attach/export the reference-manager library as requested by the lecturer. Do not mark the sheet as sent until the email is actually sent.
 
-## Reviewer interpretation
-
-The revised results support scenario-specific findings only. The original-pattern results are substantially stronger than results in the alternate less-bursty scenario. No claim is made that the model is robust to real adversaries, that a human-review policy is safe, or that blockchain security has been demonstrated. The instructor's approval is still pending.
+The requested deadline in the lecturer's message is **25 December 2026**.

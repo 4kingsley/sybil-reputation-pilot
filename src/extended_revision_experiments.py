@@ -9,6 +9,8 @@ import math
 import random
 import statistics
 from pathlib import Path
+import numpy as np
+from sklearn.linear_model import LogisticRegression
 import run_experiment as base
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,28 +22,27 @@ ROBUST = range(84, 114)       # 30 new seeds for held-out alternate patterns
 
 
 def fit_model(rows, labels):
-    n_features = len(rows[0])
-    means = [sum(r[j] for r in rows) / len(rows) for j in range(n_features)]
-    scales = [math.sqrt(sum((r[j]-means[j])**2 for r in rows)/len(rows)) or 1.0 for j in range(n_features)]
-    xrows = [[(r[j]-means[j])/scales[j] for j in range(n_features)] for r in rows]
-    pos, neg = sum(labels), len(labels)-sum(labels)
-    pw, nw = len(labels)/(2*pos), len(labels)/(2*neg)
-    weights, bias = [0.0]*n_features, 0.0
-    for epoch in range(100):
-        grad, gb = [0.0]*n_features, 0.0
-        for x,y in zip(xrows,labels):
-            p=base.sigmoid(bias+sum(w*v for w,v in zip(weights,x)))
-            err=(p-y)*(pw if y else nw); gb+=err
-            for j,v in enumerate(x): grad[j]+=err*v
-        step=0.16/(1+0.012*epoch); f=1/len(rows)
-        bias-=step*gb*f
-        for j in range(n_features): weights[j]-=step*(grad[j]*f+0.001*weights[j])
-    return means,scales,weights,bias
+    x = np.asarray(rows, dtype=float)
+    y = np.asarray(labels, dtype=int)
+    means = x.mean(axis=0)
+    scales = x.std(axis=0)
+    scales[scales == 0] = 1.0
+    x_scaled = (x - means) / scales
+    # The custom implementation used mean balanced log-loss + lambda/2||w||^2.
+    # sklearn sums sample losses, so C=1/(lambda*n) gives the same L2 strength.
+    clf = LogisticRegression(
+        solver='lbfgs', penalty='l2', C=1.0/(0.001*len(y)),
+        class_weight='balanced', fit_intercept=True, tol=1e-10,
+        max_iter=10000, random_state=0,
+    )
+    clf.fit(x_scaled, y)
+    return means, scales, clf
 
 
 def predict_model(rows, model):
-    means,scales,weights,bias=model
-    return [base.sigmoid(bias+sum(w*((x[j]-means[j])/scales[j]) for j,w in enumerate(weights))) for x in rows]
+    means,scales,clf=model
+    x=(np.asarray(rows,dtype=float)-means)/scales
+    return clf.predict_proba(x)[:,1].tolist()
 
 
 def threshold_for(probs, labels):
@@ -214,13 +215,16 @@ def main():
             'no_graph':(no_graph,lambda f:[[x[2],x[3]] for x in f]),
             **{f'omit_{name}':(model,lambda f,j=j:[[x[k] for k in range(len(base.FEATURES)) if k!=j] for x in f]) for j,(name,model) in enumerate(loo_models.items())}}
     rows=[]; noattack=[]; pr=[]
-    # 30 original-pattern test networks per share, all thresholds frozen on validation.
-    for seed in TEST:
+    # Independent all-honest controls use their own seeds, separate from attacked tests.
+    for seed in NO_ATTACK:
         _,ages,clean=base.make_base(seed)
         cleanfeat=base.get_features(clean,ages)
         probs=predict_model(cleanfeat,full)
         m=base.confusion([0]*base.N,[int(p>=thresholds['full']) for p in probs])
         noattack.append({'seed':seed,'fpr':m['fpr'],'fp':m['fp'],'tn':m['tn']})
+    # 30 original-pattern test networks per share, all thresholds frozen on validation.
+    for seed in TEST:
+        _,ages,clean=base.make_base(seed)
         for share in base.SHARES:
             ev,attackers,targets,quiet_users=base.attacked_events(seed,share,clean)
             feat=base.get_features(ev,ages); y=[int(i in attackers) for i in range(base.N)]
@@ -258,11 +262,11 @@ def main():
     write('validation_precision_recall.csv',pr)
     coeff=[]
     for name,model in [('full',full),('age_only',age),('no_age',no_age),('no_graph',no_graph)]+[(f'omit_{feature}',model) for feature,model in loo_models.items()]:
-        means,scales,weights,bias=model
+        means,scales,clf=model
         feature_names=({'full':base.FEATURES,'age_only':('age',),'no_age':('reciprocity','local_density','burst','diversity'),'no_graph':('burst','age')}[name] if name in ('full','age_only','no_age','no_graph') else tuple(f for f in base.FEATURES if f != name.removeprefix('omit_')))
-        for feat,weight,scale in zip(feature_names,weights,scales):
-            coeff.append({'model':name,'feature':feat,'standardized_coefficient':weight,'training_scale':scale})
-        coeff.append({'model':name,'feature':'intercept','standardized_coefficient':bias,'training_scale':''})
+        for feat,weight,scale in zip(feature_names,clf.coef_[0],scales):
+            coeff.append({'model':name,'feature':feat,'standardized_coefficient':weight,'training_mean':means[len([c for c in coeff if c['model']==name])],'training_scale':scale})
+        coeff.append({'model':name,'feature':'intercept','standardized_coefficient':clf.intercept_[0],'training_mean':'','training_scale':''})
     write('model_coefficients.csv',coeff)
     with (out/'extended_thresholds.csv').open('w',newline='') as f:
         w=csv.writer(f); w.writerow(['model','validation_threshold']); w.writerows(thresholds.items())

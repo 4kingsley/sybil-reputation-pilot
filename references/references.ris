@@ -43,6 +43,57 @@ UR  - https://doi.org/10.1109/SP.2008.13
 ER  -
 
 TY  - JOUR
+AU  - Filippas, Apostolos
+AU  - Horton, John J.
+AU  - Golden, Joseph M.
+TI  - Reputation Inflation
+JO  - Marketing Science
+VL  - 41
+IS  - 4
+SP  - 733
+EP  - 745
+PY  - 2022
+DO  - 10.1287/mksc.2022.1350
+UR  - https://doi.org/10.1287/mksc.2022.1350
+ER  -
+
+TY  - CONF
+AU  - Kumar, Srijan
+AU  - Hooi, Bryan
+AU  - Makhija, Disha
+AU  - Kumar, Mohit
+AU  - Faloutsos, Christos
+AU  - Subrahmanian, V. S.
+TI  - REV2: Fraudulent User Prediction in Rating Platforms
+T2  - Proceedings of the Eleventh ACM International Conference on Web Search and Data Mining
+SP  - 333
+EP  - 341
+PB  - Association for Computing Machinery
+PY  - 2018
+DO  - 10.1145/3159652.3159729
+UR  - https://doi.org/10.1145/3159652.3159729
+ER  -
+
+TY  - CONF
+AU  - Hooi, Bryan
+AU  - Shah, Neil
+AU  - Beutel, Alex
+AU  - Günnemann, Stephan
+AU  - Akoglu, Leman
+AU  - Kumar, Mohit
+AU  - Makhija, Disha
+AU  - Faloutsos, Christos
+TI  - BIRDNEST: Bayesian Inference for Ratings-Fraud Detection
+T2  - Proceedings of the 2016 SIAM International Conference on Data Mining
+SP  - 495
+EP  - 503
+PB  - Society for Industrial and Applied Mathematics
+PY  - 2016
+DO  - 10.1137/1.9781611974348.56
+UR  - https://doi.org/10.1137/1.9781611974348.56
+ER  -
+
+TY  - JOUR
 AU  - Hoffman, Kevin
 AU  - Zage, David
 AU  - Nita-Rotaru, Cristina
@@ -115,59 +166,6 @@ DO  - 10.1109/TNSE.2018.2813672
 UR  - https://doi.org/10.1109/TNSE.2018.2813672
 ER  -
 
-TY  - JOUR
-AU  - Bartnicki, Michał
-AU  - Chudziak, Jarosław A.
-TI  - Do Classifiers and Compression Agree? A Leakage-Aware Comparison of Sybil Detection on Ethereum
-JO  - International Journal of Electronics and Telecommunications
-VL  - 72
-IS  - 4
-SP  - 1
-EP  - 10
-PY  - 2026
-DO  - 10.24425/ijet.2026.7381
-UR  - https://doi.org/10.24425/ijet.2026.7381
-ER  -
-
-TY  - JOUR
-AU  - Hasan, Omar
-AU  - Brunie, Lionel
-AU  - Bertino, Elisa
-TI  - Privacy-Preserving Reputation Systems Based on Blockchain and Other Cryptographic Building Blocks: A Survey
-JO  - ACM Computing Surveys
-VL  - 55
-IS  - 2
-PY  - 2022
-DO  - 10.1145/3490236
-UR  - https://doi.org/10.1145/3490236
-ER  -
-
-TY  - JOUR
-AU  - Platt, Moritz
-AU  - McBurney, Peter
-TI  - Sybil in the Haystack: A Comprehensive Review of Blockchain Consensus Mechanisms in Search of Strong Sybil Attack Resistance
-JO  - Algorithms
-VL  - 16
-IS  - 1
-SP  - 34
-PY  - 2023
-DO  - 10.3390/a16010034
-UR  - https://doi.org/10.3390/a16010034
-ER  -
-
-TY  - JOUR
-AU  - Almasoud, A. S.
-AU  - Hussain, F. K.
-AU  - Hussain, O. K.
-TI  - Smart Contracts for Blockchain-Based Reputation Systems: A Systematic Literature Review
-JO  - Journal of Network and Computer Applications
-VL  - 170
-SP  - 102814
-PY  - 2020
-DO  - 10.1016/j.jnca.2020.102814
-UR  - https://doi.org/10.1016/j.jnca.2020.102814
-ER  -
-
 TY  - CONF
 AU  - Zheng, Haizhong
 AU  - Xue, Minhui
@@ -184,22 +182,6 @@ DO  - 10.14722/ndss.2018.23009
 UR  - https://doi.org/10.14722/ndss.2018.23009
 ER  -
 
-TY  - JOUR
-AU  - Cárdenas-Haro, José A.
-AU  - Salem, Mohammed
-AU  - Aldaco-Gastélum, A. N.
-AU  - López-Avitia, R.
-AU  - Dawson, Mark
-TI  - Enhancing Security in Social Networks through Machine Learning: Detecting and Mitigating Sybil Attacks with SybilSocNet
-JO  - Algorithms
-VL  - 17
-IS  - 10
-SP  - 442
-PY  - 2024
-DO  - 10.3390/a17100442
-UR  - https://doi.org/10.3390/a17100442
-ER  -
-
 TY  - RPRT
 AU  - Tabassi, Elham
 TI  - Artificial Intelligence Risk Management Framework (AI RMF 1.0)
@@ -209,4 +191,24 @@ CY  - Gaithersburg, MD
 PY  - 2023
 DO  - 10.6028/NIST.AI.100-1
 UR  - https://doi.org/10.6028/NIST.AI.100-1
+ER  -
+
+TY  - JOUR
+AU  - Yu, Wei
+AU  - Wang, Wenkai
+AU  - Xu, Guangquan
+AU  - Wu, Huaming
+AU  - Li, Hongyan
+AU  - Wang, Jun
+AU  - Li, Xiaoming
+AU  - Liu, Juan
+TI  - MRFS: Mining Rating Fraud Subgraph in Bipartite Graph for Users and Products
+JO  - IEEE Transactions on Computational Social Systems
+VL  - 11
+IS  - 3
+SP  - 3108
+EP  - 3117
+PY  - 2024
+DO  - 10.1109/TCSS.2022.3233821
+UR  - https://doi.org/10.1109/TCSS.2022.3233821
 ER  -

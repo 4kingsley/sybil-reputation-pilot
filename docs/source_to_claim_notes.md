@@ -1,21 +1,19 @@
 # Source-to-claim notes
 
-These notes map sources to claims in the draft. They are not a substitute for the student's own reading. The instructor's earlier feedback asks students to open/read sources and keep them in a reference manager; confirm that step before saying it is complete.
+The numbers match the Version 2 paper and its RIS export. Verify the full texts and bibliographic details in your reference manager before submission.
 
-| Source | Claim/design decision supported in the draft | How it differs from this pilot |
-|---|---|---|
-| Douceur [1] | Pseudonymous multiple identities undermine one-identity/one-vote assumptions without trusted authority or strong resource assumptions. | The pilot assumes simulated attacker labels; it does not solve identity or prove personhood. |
-| Yu et al. [2, 3] | Social-graph Sybil defenses use trust graph structure, with assumptions about scarce trust edges and graph mixing. | The pilot has directed ratings, not human-established undirected trust edges, and tests no SybilGuard/SybilLimit algorithm. |
-| Hoffman et al. [4] | Reputation systems have multiple attack surfaces and defenses; rating manipulation should be distinguished from identity resistance. | The pilot focuses on positive rating manipulation under a specific generator. |
-| Alvisi et al. [5] | Social-network Sybil defenses depend on graph structure and assumptions; a graph defense is not automatically portable across graphs. | The pilot uses a small synthetic directed rating graph, not a social trust network. |
-| Kamvar et al. [6] | EigenTrust aggregates local trust through global transitive weighting in P2P systems and studies malicious collectives. | The pilot is a simple arithmetic-mean reputation baseline and does not implement distributed aggregation. |
-| Cao et al. [7] | SybilRank ranks likely fake accounts using social-graph properties and has been deployed in an OSN. | Its graph is an undirected social network with benign seeds; this pilot's edges are ratings. |
-| Wang et al. [8] | SybilSCAR propagates label information through local rules on social graphs and evaluates synthetic and real social networks. | It assumes social-graph structure; this pilot does not implement it or claim a comparable benchmark. |
-| Bartnicki & Chudziak [9] | A 2026 Ethereum airdrop study compares tabular, sequential, and compression-based approaches with leakage controls. | It classifies wallet campaign behavior; this pilot simulates reputation-rating inflation. |
-| Hasan et al. [10] | Blockchain reputation designs have joint privacy, security, and trust-model considerations. | The pilot stores no ledger data and makes no privacy-preserving computation claim. |
-| Platt & McBurney [11] | Their review surveys blockchain consensus mechanisms and Sybil resistance; reputation approaches do not automatically give strong permissionless resistance. | The pilot does not evaluate consensus or permissionless participation. |
-| Almasoud et al. [12] | Systematic review of smart-contract-based blockchain reputation design and limitations. | No smart contract is implemented here. |
-| Zheng et al. [13] | Elite Sybil attacks can use established accounts and realistic, dispersed reviews, making simple campaign signatures less dependable. | The pilot's hand-coded attackers are more constrained and do not reproduce that real review dataset. |
-| Cárdenas-Haro et al. [14] | Machine-learning methods have been evaluated for Sybil detection using online social-network connection data. | Its dataset and measures are not directly comparable to this synthetic rating-inflation experiment. |
-| NIST [15] | Trustworthy AI should consider validity/reliability, transparency, accountability, privacy and impacts through lifecycle risk management. | The pilot measures no human-review process, appeal, governance, or real deployment risk. |
+| Source | Role in the paper |
+|---|---|
+| Douceur [1] | Multiple identities can undermine assumptions about independent participants. The simulation assumes attacker labels. |
+| SybilGuard and SybilLimit [2, 3] | Social trust graphs provide assumptions about graph mixing and scarce edges between honest and Sybil regions. Rating edges have different properties. |
+| Filippas et al. [4] | Studies inflation in marketplace ratings over time. The pilot measures a controlled change in target scores. |
+| REV2 [5] | Combines rating networks and behavior to identify fraudulent users. Its real-platform evaluation differs from the paired synthetic outcome. |
+| BIRDNEST [6] | Combines rating profiles and temporal evidence and evaluates review fraud on real data. |
+| Hoffman et al. [7] and Alvisi et al. [8] | Survey reputation attacks and social-network Sybil defenses, respectively. Their assumptions help define the scope of the simulation. |
+| EigenTrust [9] | Aggregates local trust in a distributed scheme. The pilot uses an arithmetic mean. |
+| SybilRank [10] and SybilSCAR [11] | Use social graph structure for ranking or propagating information. This study uses directed rating edges. |
+| Zheng et al. [12] | Examines dispersed elite Sybil attacks in review networks. The pilot uses generated attacks. |
+| NIST AI RMF [13] | Provides general context on validity, transparency and accountability. The simulation does not evaluate governance or appeals. |
+| Yu et al. / MRFS [14] | Uses unsupervised bipartite subgraph detection and evaluates user and item detection with F1 on rating datasets with injected fraud. The pilot measures paired score changes and honest-account FPR. |
 
+The focused comparison is in Table 1. Search coverage and remaining database work are recorded in `search_log.md`.
