@@ -63,3 +63,11 @@ https://github.com/4kingsley/sybil-reputation-pilot
 ## Historical files
 
 The Version 1 paper, initial custom-model outputs, and original pilot figures remain for context. They use the earlier implementation. Use the Version 2 paper and the `extended_*` outputs for the revised findings. The independent comparison documents why the initial fit was replaced.
+
+## Final submission
+
+- [Final research paper](paper/Stage5_Okeke_Final.docx)
+- [Project presentation](paper/Stage7_Okeke_Defense.pptx)
+- [Zero-score audit](docs/zero_score_audit.md), with saved counts in [data/zero_score_audit.csv](data/zero_score_audit.csv)
+
+The final paper retains the pinned evaluation snapshot cited in its text. To reproduce the additional zero-score audit, run `python src/check_zero.py` from the repository root. The presentation uses the saved synthetic results.
